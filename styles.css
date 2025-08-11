@@ -1,0 +1,50 @@
+:root{
+  --bg:#0b1220; --panel:#0f172a; --card:#111827; --muted:#94a3b8; --text:#e5e7eb;
+  --accent:#22d3ee; --accent-2:#34d399; --danger:#f87171; --ok:#60a5fa;
+  --radius:16px; --shadow:0 10px 25px rgba(0,0,0,.25);
+  --space:16px; --space-sm:8px; --space-lg:24px;
+  --font-size:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#020617);
+  color:var(--text); font-size:var(--font-size);
+}
+.header,.footer{display:flex; align-items:center; justify-content:space-between; padding:var(--space); background:rgba(15,23,42,.7); backdrop-filter:blur(6px);}
+.header .nav__link{margin:0 var(--space-sm); color:var(--text); text-decoration:none; opacity:.9}
+.header .nav__link:hover{opacity:1}
+.app-title{margin:0 0 0 var(--space-sm); font-size:18px;}
+.header__left{display:flex; align-items:center}
+.header__right{display:flex; gap:var(--space-sm); align-items:center}
+.btn{background:var(--accent); color:#001; border:none; padding:10px 14px; border-radius:999px; box-shadow:var(--shadow); cursor:pointer}
+.btn--ghost{background:transparent; color:var(--text); border:1px solid #1f2937; padding:8px 10px; border-radius:12px}
+#app{padding:var(--space); max-width:1100px; margin:0 auto}
+.grid{display:grid; gap:var(--space); grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:linear-gradient(180deg,var(--card),#0b1220); border:1px solid #1f2937; border-radius:var(--radius); padding:var(--space); box-shadow:var(--shadow);}
+.badge{display:inline-block; padding:4px 8px; border-radius:999px; background:#1f2937; color:var(--muted); font-size:12px}
+.progress{height:8px; background:#1f2937; border-radius:999px; overflow:hidden; margin-top:8px}
+.progress>span{display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); width:0%}
+.footer .disclaimer{font-size:14px; color:var(--muted)}
+.sr-only{position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden}
+.toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#111827; border:1px solid #1f2937; padding:10px 14px; border-radius:12px; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.3s}
+.toast.show{opacity:1}
+.modal{background:var(--panel); border:1px solid #1f2937; border-radius:var(--radius); padding:var(--space); color:var(--text)}
+.metronome-fab{position:fixed; right:20px; bottom:20px; width:56px; height:56px; border-radius:50%; background:var(--ok); border:none; box-shadow:var(--shadow); font-size:22px; cursor:pointer}
+.metronome-panel{position:fixed; right:20px; bottom:90px; width:260px; padding:12px; background:#0b1324; border:1px solid #1f2937; border-radius:16px; box-shadow:var(--shadow)}
+.metronome__row{display:flex; gap:8px; align-items:center}
+.metronome__indicator{height:10px; margin-top:10px; border-radius:999px; background:#1f2937}
+.metronome__indicator.active{animation:beat .5s ease-in-out infinite alternate}
+@keyframes beat{from{transform:scaleX(.4)}to{transform:scaleX(1)}}
+.high-contrast body, .high-contrast *{outline-color:#fff!important}
+.quiz{max-width:800px; margin:0 auto}
+.quiz .q{margin-bottom:16px}
+.quiz label{display:block; margin:8px 0; padding:10px; border:1px solid #1f2937; border-radius:12px; cursor:pointer; background:#0c1527}
+.quiz .actions{display:flex; gap:10px}
+.certificate{background:#fff; color:#111; padding:40px; border-radius:12px}
+@media print{
+  body{background:#fff; color:#000}
+  header, footer, .metronome-fab, .metronome-panel{display:none!important}
+  .certificate{box-shadow:none; border:2px solid #000}
+}

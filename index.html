@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secours Nourrissons — Web/VR</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- A-Frame (optionnel). Si indisponible, le site fonctionne en non-VR. -->
+  <script defer src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header__left">
+      <button class="btn btn--ghost" id="nav-home" aria-label="Accueil">🩹</button>
+      <h1 class="app-title" aria-live="polite">Secours Nourrissons</h1>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Principale">
+      <a href="#!modules" class="nav__link">Modules</a>
+      <a href="#!quiz" class="nav__link">Quiz</a>
+      <a href="#!dashboard" class="nav__link">Dashboard</a>
+      <a href="#!references" class="nav__link">Références</a>
+    </nav>
+    <div class="header__right">
+      <select id="lang-switch" aria-label="Changer de langue">
+        <option value="fr" selected>FR</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="btn" id="accessibility-btn" aria-haspopup="dialog" aria-controls="access-panel">Accessibilité</button>
+      <button class="btn" id="vr-toggle" aria-pressed="false" title="Activer VR">VR</button>
+    </div>
+  </header>
+
+  <main id="app" role="main" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="disclaimer">
+      <strong>Disclaimer :</strong> Contenu pédagogique. Ne remplace pas une formation certifiante.
+      Vérifiez les protocoles auprès d’organismes reconnus.
+    </div>
+    <div class="refs-mini">
+      Dernière révision : <span id="last-reviewed">2025-08-01</span> •
+      <a href="#!references">Références & mise à jour</a>
+    </div>
+  </footer>
+
+  <!-- Modals / Toasts / Metronome -->
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+  <dialog id="access-panel" aria-labelledby="access-title">
+    <form method="dialog" class="modal">
+      <h2 id="access-title">Accessibilité</h2>
+      <label><input type="checkbox" id="high-contrast"> Haut contraste</label>
+      <label><input type="checkbox" id="subtitles-on" checked> Sous-titres</label>
+      <label for="font-size">Taille du texte</label>
+      <input id="font-size" type="range" min="16" max="22" value="16" />
+      <menu>
+        <button class="btn" value="cancel">Fermer</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <button id="metronome-toggle" class="metronome-fab" aria-pressed="false" aria-label="Métronome RCP">🫀</button>
+  <div id="metronome-panel" class="metronome-panel" hidden>
+    <div class="metronome__row">
+      <label for="bpm">BPM</label>
+      <input id="bpm" type="range" min="100" max="120" value="110" />
+      <output id="bpm-out">110</output>
+    </div>
+    <div class="metronome__indicator" aria-hidden="true"></div>
+    <button id="metronome-onoff" class="btn">ON/OFF</button>
+  </div>
+
+  <!-- JS -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
